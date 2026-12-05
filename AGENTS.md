@@ -137,7 +137,7 @@ useMutation({
 
 ## Runtime/Tooling Preferences
 
-- **Node ≥ 22.22** (CI and Docker use Node 22), **npm** with `package-lock.json`; install with `npm ci`. Not Bun, pnpm, or yarn.
+- **Node versions from `package.json`** (CI and Docker use Node 22), **npm** with `package-lock.json`; install with `npm ci`. Not Bun, pnpm, or yarn.
 - Dependencies are **exact-pinned** (no `^`/`~`); keep new ones pinned and avoid adding dependencies.
 - Env vars:
   - dev: `VITE_BACKEND_ORIGIN`, `VITE_MOCK_API=1`. The mock and its service worker never reach a build (`import.meta.env.DEV` gate, serve-only plugin).
