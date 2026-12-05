@@ -1,6 +1,26 @@
 # llm-proxy frontend
 
-Web interface for [llm-proxy](https://github.com/elleqt/llm-proxy-backend). Users manage API keys and view usage. Administrators manage providers, access and spend limits.
+This is the web interface for [llm-proxy](https://github.com/elleqt/llm-proxy-backend), a self-hosted gateway for sharing Claude and ChatGPT subscriptions and OpenAI-compatible APIs. Users can issue and revoke personal API keys, check their usage and allowed models, and copy client configuration from the Connect page. Administrators manage users, service accounts, providers and model access.
+
+### Per-user spend limits
+
+The admin panel lets you set default limits and override or disable them for individual users. Several limits can apply at once, for example $10 per 2 hours and $30 per 24 hours. The user dashboard shows how much of each limit is used and when it resets.
+
+### Sign-in with an identity provider (OIDC)
+
+The sign-in page supports local passwords and OIDC. The backend controls the sign-in options, account creation and group-based model access. See the [backend OIDC setup](https://github.com/elleqt/llm-proxy-backend#sign-in-with-an-identity-provider-oidc).
+
+## Screenshots
+
+All screenshots use the in-browser mock API (`VITE_MOCK_API=1`); every name, address and number in them is made up. They show the dark theme, except the last one.
+
+| | |
+|---|---|
+| [![Sign-in page](docs/screenshots/login.png)](docs/screenshots/login.png)<br>Sign-in: password or the identity-provider button. | [![Cabinet](docs/screenshots/cabinet.png)](docs/screenshots/cabinet.png)<br>Cabinet: API keys, usage, spend limits with the share of each used, available models. |
+| [![Connect page](docs/screenshots/connect.png)](docs/screenshots/connect.png)<br>Connect: copy-paste configuration for Claude Code, omp and curl. | [![Users](docs/screenshots/admin-users.png)](docs/screenshots/admin-users.png)<br>Admin, users: people and service accounts, sign-in methods, access rules, status. |
+| [![User card](docs/screenshots/admin-user.png)](docs/screenshots/admin-user.png)<br>Admin, one user: access rules with the models they cover, spend limits with their windows, keys, recent requests with cost, audit events. | [![Providers](docs/screenshots/admin-providers.png)](docs/screenshots/admin-providers.png)<br>Admin, providers: subscriptions with their quota windows, OpenAI-compatible providers with their models, each account's proxy. |
+| [![Editing a provider](docs/screenshots/admin-provider-edit.png)](docs/screenshots/admin-provider-edit.png)<br>Admin, editing an OpenAI-compatible provider: connection, stored key, proxy, models with aliases. | [![Settings](docs/screenshots/admin-settings.png)](docs/screenshots/admin-settings.png)<br>Admin, settings: gateway settings, whether users see their costs, the price list with the catalog status, default spend limits. |
+| [![Cabinet, light theme](docs/screenshots/cabinet-light.png)](docs/screenshots/cabinet-light.png)<br>The cabinet in the light theme. | |
 
 ## Docker Compose
 
