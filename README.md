@@ -22,6 +22,12 @@ All screenshots use the in-browser mock API (`VITE_MOCK_API=1`); every name, add
 | [![Editing a provider](docs/screenshots/admin-provider-edit.png)](docs/screenshots/admin-provider-edit.png)<br>Admin, editing an OpenAI-compatible provider: connection, stored key, proxy, models with aliases. | [![Settings](docs/screenshots/admin-settings.png)](docs/screenshots/admin-settings.png)<br>Admin, settings: gateway settings, whether users see their costs, the price list with the catalog status, default spend limits. |
 | [![Cabinet, light theme](docs/screenshots/cabinet-light.png)](docs/screenshots/cabinet-light.png)<br>The cabinet in the light theme. | |
 
+## Documentation
+
+- [Cabinet and client setup](docs/cabinet.md) · [Sign-in and users](docs/user-administration.md) · [Spend limits](docs/spend-limits.md)
+- [Providers](docs/provider-administration.md) · [Admin settings](docs/gateway-settings.md) · [Languages and themes](docs/preferences.md)
+- [Container](docs/container.md) · [Local development](docs/development.md) · [API and architecture](docs/api-and-architecture.md)
+
 ## Docker Compose
 
 The frontend runs as part of the [backend Compose stack](https://github.com/elleqt/llm-proxy-backend/blob/main/docker-compose.minimal.yml). Use the same image tag for both services and open <http://localhost:8081>.
