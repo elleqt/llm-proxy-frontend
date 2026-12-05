@@ -1,5 +1,11 @@
 # Repository Guidelines
 
+## Documentation
+
+- Keep `README.md` short. Use it for the project overview, quick-start essentials and links to detailed guides in `docs/`.
+- Keep detailed documentation in focused Markdown pages under `docs/`, linked from the README.
+- Keep documentation current. Whenever a change affects user workflows, APIs, configuration, commands or deployment, check the relevant guides against the actual code and update them in the same pull request. Verify examples and links when moving or editing documentation.
+
 ## Project Overview
 
 Web UI for **llm-proxy**, a self-hosted gateway that lets a team share Claude/ChatGPT subscriptions through personal API keys. This repo is the SPA only:
