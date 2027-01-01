@@ -2,7 +2,7 @@
 
 # The static build is the same for every target platform, so it runs once on the
 # builder's native platform; only the nginx stage below is per target.
-FROM --platform=$BUILDPLATFORM node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a AS build
+FROM --platform=$BUILDPLATFORM node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 AS build
 WORKDIR /src
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -14,7 +14,7 @@ RUN npm run build \
  && node nginx/csp-hash.mjs dist/index.html nginx/default.conf.template /tmp/default.conf.template
 
 # The alpine variant is required: the compose healthcheck calls BusyBox wget.
-FROM nginx:1.31-alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+FROM nginx:1.31-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
 # Unprivileged: no `user` switch, pid file in /tmp, and the paths nginx and the
 # entrypoint's template step write to owned by the nginx user.
 RUN sed -i -e '/^user /d' -e 's#^pid .*#pid /tmp/nginx.pid;#' /etc/nginx/nginx.conf \
